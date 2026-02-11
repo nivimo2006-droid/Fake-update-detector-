@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake Software Update Detection Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #38bdf8;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .safe {
+            background: #16a34a;
+        }
+
+        .fake {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Fake Update Detector</h2>
+
+    <input type="text" id="url" placeholder="Enter update website URL">
+    <input type="text" id="file" placeholder="Enter update file name">
+
+    <button onclick="detectUpdate()">Check Update</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    const officialDomains = [
+        "microsoft.com",
+        "google.com",
+        "apple.com",
+        "mozilla.org",
+        "adobe.com"
+    ];
+
+    const suspiciousKeywords = [
+        "free",
+        "crack",
+        "patch",
+        "urgent",
+        "update-now",
+        "security-update",
+        "fix"
+    ];
+
+    function detectUpdate() {
+        const url = document.getElementById("url").value.toLowerCase();
+        const file = document.getElementById("file").value.toLowerCase();
+        const resultDiv = document.getElementById("result");
+
+        let trustedSource = officialDomains.some(domain => url.includes(domain));
+        let suspiciousFile = suspiciousKeywords.some(word => file.includes(word));
+
+        if (trustedSource && !suspiciousFile) {
+            resultDiv.className = "result safe";
+            resultDiv.innerHTML = "✅ SAFE UPDATE<br>Source looks official.";
+        } else {
+            resultDiv.className = "result fake";
+            resultDiv.innerHTML = "⚠️ FAKE UPDATE DETECTED!<br>Do NOT install this update.";
+        }
+    }
+</script>
+
+</body>
+</html>
